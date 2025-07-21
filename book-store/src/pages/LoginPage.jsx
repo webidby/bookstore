@@ -1,23 +1,28 @@
-import { useDispatch, useSelector } from "react-redux";
-import { login, logout } from "../redux/authSlice";
+import { useAuth } from "../context/AuthContext";
+import { useState } from "react";
 
 const LoginPage = () => {
-  const dispatch = useDispatch();
-  const { isAuth, user } = useSelector((state) => state.auth);
-
-  const handleLogin = () => dispatch(login("test_user"));
-  const handleLogout = () => dispatch(logout());
+  const { user, login, logout } = useAuth();
+  const [input, setInput] = useState("");
 
   return (
     <div>
       <h2>Авторизация</h2>
-      {isAuth ? (
+      {user ? (
         <>
-          <p>Вы вошли как: {user.username}</p>
-          <button onClick={handleLogout}>Выйти</button>
+          <p>Привет, {user.username}</p>
+          <button onClick={logout}>Выйти</button>
         </>
       ) : (
-        <button onClick={handleLogin}>Войти</button>
+        <>
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Имя пользователя"
+          />
+          <button onClick={() => login(input.trim())}>Войти</button>
+        </>
       )}
     </div>
   );

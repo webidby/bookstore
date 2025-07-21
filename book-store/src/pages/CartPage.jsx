@@ -1,27 +1,23 @@
-import { useSelector, useDispatch } from "react-redux";
-import { removeFromCart, clearCart } from "../redux/cartSlice";
+import { useBookContext } from "../context/BookContext";
+import { Link } from "react-router-dom";
 
 const CartPage = () => {
-  const cart = useSelector((state) => state.cart);
-  const dispatch = useDispatch();
+  const { cart, removeFromCart } = useBookContext();
 
   return (
     <div>
-      <h2>Корзина</h2>
+      <h1>🛒 Корзина</h1>
       {cart.length === 0 ? (
         <p>Корзина пуста</p>
       ) : (
-        <>
-          <ul>
-            {cart.map((book) => (
-              <li key={book.isbn13}>
-                {book.title}
-                <button onClick={() => dispatch(removeFromCart(book.isbn13))}>Удалить</button>
-              </li>
-            ))}
-          </ul>
-          <button onClick={() => dispatch(clearCart())}>Очистить корзину</button>
-        </>
+        <ul>
+          {cart.map((book) => (
+            <li key={book.isbn13}>
+              <Link to={`/book/${book.isbn13}`}>{book.title}</Link>
+              <button onClick={() => removeFromCart(book.isbn13)}>Удалить</button>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

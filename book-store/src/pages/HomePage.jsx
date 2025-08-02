@@ -1,26 +1,37 @@
 import { useEffect, useState } from "react";
-import { getNewBooks } from "../api/bookAPI";
-import { Link } from "react-router-dom";
+import axios from "axios";
+import BookCard from "../components/BookCard";
 
 const HomePage = () => {
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
-    getNewBooks().then((res) => setBooks(res.data.books));
+    axios.get("https://api.itbook.store/1.0/new")
+      .then((res) => {
+        setBooks(res.data.books);
+      })
+      .catch((err) => {
+        console.error("Ошибка при загрузке книг:", err);
+      });
   }, []);
 
   return (
     <div>
-      <h1>📚 Новые релизы</h1>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
-        {books.map((book) => (
-          <div key={book.isbn13} style={{ border: "1px solid #ccc", padding: "1rem", width: "200px" }}>
-            <img src={book.image} alt={book.title} style={{ maxWidth: "100%" }} />
-            <h3>{book.title}</h3>
-            <Link to={`/book/${book.isbn13}`}>Подробнее</Link>
-          </div>
-        ))}
-      </div>
+      <h1>Новые книги</h1>
+      {books.length === 0 ? (
+        <p>Книги не найдены</p>
+      ) : (
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+          gap: "55px",
+          padding: "1rem"
+        }}>
+          {books.map((book) => (
+            <BookCard key={book.isbn13} book={book} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

@@ -1,12 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
-import bookmarkReducer from "./bookmarkSlice";
-import cartReducer from "./cartSlice";
 import authReducer from "./authSlice";
+import bookmarksReducer from "./bookmarksSlice";
+import cartReducer from "./cartSlice";
 
 export const store = configureStore({
   reducer: {
-    bookmarks: bookmarkReducer,
-    cart: cartReducer,
     auth: authReducer,
+    bookmarks: bookmarksReducer,
+    cart: cartReducer,
   },
 });

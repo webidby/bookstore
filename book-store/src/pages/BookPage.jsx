@@ -1,25 +1,32 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getBookByIsbn } from "../api/bookAPI";
+import axios from "axios";
+import "./BookPage.css";
 
 const BookPage = () => {
   const { isbn13 } = useParams();
   const [book, setBook] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getBookByIsbn(isbn13).then((res) => setBook(res.data));
+    axios.get(`https://api.itbook.store/1.0/books/${isbn13}`)
+      .then(res => setBook(res.data))
+      .catch(() => setBook(null))
+      .finally(() => setLoading(false));
   }, [isbn13]);
 
-  if (!book) return <div>Загрузка...</div>;
+  if (loading) return <p>Загрузка...</p>;
+  if (!book) return <p>Книга не найдена</p>;
 
   return (
-    <div>
+    <div className="book-page">
       <h1>{book.title}</h1>
-      <img src={book.image} alt={book.title} />
       <p>{book.subtitle}</p>
+      <img src={book.image} alt={book.title} />
       <p><strong>Цена:</strong> {book.price}</p>
+      <p><strong>Автор:</strong> {book.authors}</p>
       <p><strong>Описание:</strong> {book.desc}</p>
-      <a href={book.url} target="_blank" rel="noreferrer">Перейти к книге</a>
+      <a href={book.url} target="_blank" rel="noopener noreferrer">Открыть на itbook.store</a>
     </div>
   );
 };

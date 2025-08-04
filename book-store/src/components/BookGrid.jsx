@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import BookCard from "./BookCard";
+import "./BookGrid.css";
 
 const BookGrid = ({ isbnList }) => {
     const [books, setBooks] = useState([]);
@@ -34,12 +35,7 @@ const BookGrid = ({ isbnList }) => {
     if (isbnList.length === 0) return <p>Нет книг</p>;
 
     return (
-        <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-            gap: "1.5rem",
-            padding: "1rem"
-        }}>
+        <div className="book-grid">
             {books.map((book) => (
                 <BookCard key={book.isbn13} book={book} />
             ))}

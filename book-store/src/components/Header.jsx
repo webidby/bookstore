@@ -1,28 +1,29 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
+import "./Header.css";
 
 const Header = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
   const bookmarks = useSelector((state) => state.bookmarks.items || []);
   const cart = useSelector((state) => state.cart.items || []);
   const user = useSelector((state) => state.auth.user);
 
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+
   return (
-    <header style={{
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      padding: "1rem",
-      backgroundColor: "#333",
-      color: "#fff"
-    }}>
-      <Link to="/" style={{ textDecoration: "none", color: "#fff", fontSize: "1.5rem" }}>📚 Book Store</Link>
-      <nav style={{ display: "flex", gap: "1rem" }}>
-        <Link to="/bookmarks" style={{ color: "#fff" }}>🔖 Закладки ({bookmarks.length})</Link>
-        <Link to="/cart" style={{ color: "#fff" }}>🛒 Корзина ({cart.length})</Link>
-        <Link to="/login" style={{ color: "#fff" }}>
-          {user && typeof user === "object" && typeof user.username === "string"
-            ? user.username
-            : "🔐 Войти"}
+    <header className="header">
+      <Link to="/" className="logo">📚</Link>
+      <button className="menu-button" onClick={toggleMenu}>☰</button>
+      <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
+        <Link to="/bookmarks" onClick={() => setMenuOpen(false)}>
+          🔖 Закладки ({bookmarks.length})
+        </Link>
+        <Link to="/cart" onClick={() => setMenuOpen(false)}>
+          🛒 Корзина ({cart.length})
+        </Link>
+        <Link to="/login" onClick={() => setMenuOpen(false)}>
+          {user?.username || "🔐 Войти"}
         </Link>
       </nav>
     </header>

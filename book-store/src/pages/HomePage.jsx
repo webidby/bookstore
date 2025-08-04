@@ -24,7 +24,7 @@ const HomePage = () => {
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: "55px",
+          gap: "30px",
           padding: "1rem"
         }}>
           {books.map((book) => (
